@@ -19,9 +19,17 @@ A single page tool that runs a whole job search. It replaces a Notion job list w
 
 ## How it is built
 
-- One HTML file (`index.html`), no framework and no build step. Plain JavaScript, CSS variables for the looks.
-- In its original form it runs as a Claude artifact and talks to a managed database, Google Calendar, Gmail, Notion and web search through the Claude runtime (`window.claude.use(...)`).
-- `demo.js` is a small stand in for that runtime. It provides an in browser database, a demo calendar and sample data, so everything can be tried without an account. Changes are kept in the browser's local storage.
+Plain HTML, CSS and JavaScript. No framework, no dependencies and no build step.
+
+```
+index.html            page markup
+css/styles.css        layout and the three looks (CSS variables)
+js/app.js             application logic
+js/demo-runtime.js    in browser stand in for the Claude runtime, with sample data
+docs/                 screenshots
+```
+
+In its original form the app runs as a Claude artifact and talks to a managed database, Google Calendar, Gmail, Notion and web search through the Claude runtime (`window.claude.use(...)`). `js/demo-runtime.js` replaces that with an in browser database, a demo calendar and sample data, so everything can be tried without an account. Changes are kept in the browser's local storage.
 
 ## Run the demo
 
@@ -35,7 +43,7 @@ Features that need Claude itself (assistant, interview dossiers, cover letter dr
 
 - All names, companies and postings in the demo are made up.
 - The prompts in the code are in German because the tool was built for German job postings. The interface is English.
-- Before using it for real, replace the placeholder profile text (`PROFIL`) in `index.html` and the Notion link (`RADAR`).
+- Before using it for real, replace the placeholder profile text (`PROFIL`) and the Notion link (`RADAR`) in `js/app.js`.
 
 ## License
 
